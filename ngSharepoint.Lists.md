@@ -1,3 +1,1 @@
-# ngSharepoint.Lists
-
-The Lists Module of ngSharepoint
+The Lists Module of ngSharepoint allows you to access Sharepoint Lists with an abstract and flexible API, which allows you to run queries in many different styles.
