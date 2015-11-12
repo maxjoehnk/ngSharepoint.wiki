@@ -51,7 +51,10 @@ This returns a Promise which resolves with the queried data when the query is fi
 This is probably the fastest way for smaller queries, but it can get a little bit confusing over longer queries and it does NOT support nesting of where clauses.
 
 ### Select
-    $spList.select(['col1', 'col2']).from('LISTNAME').where('col').equals('value').then(function(data) {
+    $spList.select(['col1', 'col2'])
+        .from('LISTNAME')
+        .where('col').equals('value')
+        .then(function(data) {
         //Use the data
     }, function(error) {
         //Handle the error
