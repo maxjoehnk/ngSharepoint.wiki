@@ -12,12 +12,11 @@ To run a json query on a list, simply execute:
 `$spList.getList('LISTNAME').query(json);`
 This returns a Promise which resolves with the queried data when the query is finished.
 
-### Select
+### Read
     var query = {
-        "type": "select",
-        "list": "LISTNAME", //Only required if you run the query directly on $spList
-        "select": ['col1', 'col2'],
-        "query": {
+        "type": "read",
+        "columns": ['col1', 'col2'], //Optional
+        "query": { //Optional
             concat: 'and',
             queries: [{
                     comparator: 'equals',
@@ -39,9 +38,16 @@ This returns a Promise which resolves with the queried data when the query is fi
                     ]
                 }]
             }
-        }
+        },
+        "limit": 10, //Optional
+        "order": [ //Optional
+            {
+                "column":"test",
+                "asc": true //Default true
+            }
+        ]
     }
-    $spList.query(query).then(function(data) {
+    $spList.getList('LISTNAME').query(query).then(function(data) {
         //Use the data
     }, function(error) {
         //Handle the error
@@ -51,7 +57,7 @@ This returns a Promise which resolves with the queried data when the query is fi
 This is probably the fastest way for smaller queries, but it can get a little bit confusing over longer queries and it does NOT support nesting of where clauses.
 
 ### Select
-    $spList.select(['col1', 'col2'])
+    $query.read(['col1', 'col2'])
         .from('LISTNAME')
         .where('col').equals('value')
         .then(function(data) {
